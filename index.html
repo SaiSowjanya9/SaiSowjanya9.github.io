@@ -474,6 +474,20 @@ h1,h2,h3,h4,h5,h6,
   font-weight:300!important;
 }
 html body *{font-weight:300!important}
+
+/* Hero name — always one single line at every width.
+   The name is wrapped in .hero-name with nowrap; on phones the
+   whole headline scales down just enough so the full name
+   fits the screen width on one line without wrapping or
+   being clipped. */
+.hero-name{display:block;white-space:nowrap;letter-spacing:-.015em;font-weight:300}
+@media(max-width:640px){
+  h1{font-size:clamp(23px,6.8vw,28px);line-height:1.18}
+  .hero-name{white-space:nowrap}
+}
+@media(max-width:380px){
+  h1{font-size:clamp(22px,6.6vw,25px)}
+}
 </style>
 </head>
 <body>
@@ -501,8 +515,7 @@ html body *{font-weight:300!important}
     <div class="wrap">
       <div class="hero-grid">
         <div>
-          <span class="eyebrow"><i></i> Open to new opportunities · Frisco, TX</span>
-          <h1>Sai Sowjanya <br>Malipeddi <em>—</em> <br>builds software <br>that works with data.</h1>
+          <h1><span class="hero-name">Sai Sowjanya Malipeddi <em>—</em></span>builds software <br>that works with data.</h1>
           <p class="hero-role">Programmer Analyst &nbsp;·&nbsp; Full-Stack Developer &nbsp;·&nbsp; Data Analyst</p>
           <p class="hero-lede">Currently a <strong>Programmer Analyst at Sage IT</strong> building production applications in <strong>React.js, Node.js &amp; MySQL</strong> — and a <strong>Master’s in Data Science from UT Arlington</strong> who turns complex data into clear dashboards, pipelines, and decisions. Two strengths, one engineer: I ship the product and I understand the data behind it.</p>
           <div class="hero-actions">
