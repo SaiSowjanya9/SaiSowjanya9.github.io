@@ -11,7 +11,7 @@
 <title>Sai Sowjanya Malipeddi — Full-Stack Developer & Data Analyst | Frisco, TX</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;0,500;1,300&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,300;1,300&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
@@ -462,13 +462,13 @@ html body *{font-weight:300!important}
    Expertise only — stronger headings + background picture
    on each card. Scoped to #expertise so every other section
    keeps the Light 300 treatment. Headings here step up to
-   Medium 500 (clear, but not heavy bold), and each card leads
+   Light 300, and each card leads
    with a related image band; the card body stays white so the
    text remains fully readable on the light theme.
    ============================================================ */
 #expertise .section-head h2,
 #expertise .exp-card h3{
-  font-weight:500!important;
+  font-weight:300!important;
   letter-spacing:-.01em;
 }
 #expertise .exp-card h3{font-size:17.5px}
@@ -527,6 +527,152 @@ html body *{font-weight:300!important}
   .stat-num{font-size:22px}
 }
 @media print{.stats-strip{padding:16px 0 0}.hero{padding-bottom:16px}}
+
+/* ============================================================
+   Colourful elegance pass — same light navy / gold theme,
+   richer colour. Deeper golds, subtle navy→gold gradients,
+   soft tinted section backgrounds, and elegant highlights
+   that pull a recruiter's eye to the headings, the role
+   positioning, the key stats, core skills and standout
+   results. Headings stay Light 300 for an elegant,
+   light hierarchy; body copy stays Light 300. Light theme kept:
+   white / tinted backgrounds, navy text, gold accents.
+   ============================================================ */
+:root{
+  --gold:#a07d24; --gold-rich:#b08a2e; --gold-vivid:#c9a227;
+  --gold-2:#f0d98c; --gold-light:#f3e2ac; --gold-soft:#fdf3d3;
+  --gold-dark:#7c5f14;
+  --navy-mid:#16365f; --navy-light:#2a4f82;
+  --tint-blue:#e9eff9; --tint-blue-2:#dbe6f5; --tint-gold:#fbf3da;
+  --grad-navy:linear-gradient(135deg,#0a2342 0%,#173a67 55%,#1f4a7a 100%);
+  --grad-gold:linear-gradient(90deg,#9c7c2e 0%,#d9bc6a 50%,#b8933f 100%);
+  --grad-gold-soft:linear-gradient(135deg,#fdf3d3 0%,#f3e2ac 100%);
+}
+::selection{background:rgba(217,185,92,.45);color:#0a2342}
+
+/* Header — navy→gold hairline under a soft white bar */
+header{background:linear-gradient(180deg,#ffffff 0%,#f7f9fd 100%)}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:linear-gradient(90deg,#0a2342 0%,#9c7c2e 45%,#d9bc6a 70%,#0a2342 100%);opacity:.85;pointer-events:none}
+.brand-text strong{color:var(--navy)}
+.brand-text span{color:var(--gold-rich)}
+nav.desktop a:hover{background:var(--tint-blue);color:var(--navy)}
+nav.desktop a.cta{background:var(--grad-navy);box-shadow:0 6px 16px rgba(10,35,66,.18)}
+
+/* Hero — soft navy-to-gold wash instead of flat grey */
+.hero{background:linear-gradient(155deg,#e7eef8 0%,#f4f1e2 52%,#fdfaf0 78%,#ffffff 100%);border-bottom:1px solid #dbe3ef}
+.hero h1{font-weight:300!important;color:var(--navy);letter-spacing:-.015em}
+.hero-name{font-weight:300!important}
+h1 em{color:var(--gold-vivid)}
+/* Role positioning — the line a recruiter reads first, set as
+   an elegant gold-tinted pill so it stands out immediately */
+.hero-role{display:inline-block;background:var(--grad-gold-soft);border:1px solid var(--gold-light);color:var(--navy);font-weight:300!important;font-size:clamp(13.5px,1.7vw,15.5px);line-height:1.45;padding:9px 16px;border-radius:999px;box-shadow:0 4px 14px rgba(156,124,46,.12);max-width:100%}
+.hero-lede strong{color:var(--navy);font-weight:300!important;background-image:linear-gradient(180deg,transparent 68%,rgba(240,217,140,.65) 68%);padding:0 1px}
+.hero-meta{color:var(--ink-2)}
+.btn-primary{background:var(--grad-navy);box-shadow:0 8px 20px rgba(10,35,66,.20)}
+.btn-primary:hover{background:var(--grad-navy);filter:brightness(1.12)}
+.btn-secondary{border-color:#b9c9e2;color:var(--navy-mid)}
+.btn-secondary:hover{border-color:var(--gold-vivid);background:var(--gold-soft)}
+.btn-gold{background:var(--grad-gold);color:#0a2342;border-color:#b8933f;box-shadow:0 8px 20px rgba(156,124,46,.22)}
+.portrait-card{border-color:var(--gold-light);box-shadow:0 18px 40px rgba(10,35,66,.13),0 4px 14px rgba(156,124,46,.10)}
+.portrait-name{color:var(--navy);font-weight:300!important}
+.portrait-role{color:var(--gold-dark)}
+.portrait-meta span{background:var(--tint-blue);border-color:var(--tint-blue-2);color:var(--navy-mid)}
+
+/* Stats — gradient gold top bar, richer icon chips, numbers
+   in Light navy with a short gold rule beneath */
+.stats-strip{background:linear-gradient(180deg,#ffffff 0%,#f6f8fc 100%)}
+.stat-card{position:relative;overflow:hidden;border-color:#d8e0ee}
+.stat-icon{background:var(--grad-gold-soft);border-color:var(--gold-light);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.stat-icon svg{stroke:var(--gold-dark)}
+.stat-num{font-weight:300!important;color:var(--navy);font-size:25px}
+.stat-label{color:var(--gold-dark)}
+
+/* Section headings — Light weight, larger, with a gold
+   gradient rule; kickers become soft gold pills with a dot */
+.kicker{display:inline-flex;align-items:center;gap:8px;background:var(--gold-soft);border:1px solid var(--gold-light);color:var(--gold-dark);font-weight:300!important;padding:6px 12px;border-radius:999px}
+.kicker::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--gold-vivid);flex-shrink:0}
+.section-head h2{font-size:clamp(25px,2.9vw,31px);font-weight:300!important;color:var(--navy);letter-spacing:-.02em}
+.section-head h2::after{content:"";display:block;width:56px;height:3px;border-radius:99px;background:var(--grad-gold);margin-top:12px}
+#experience .section-head p{color:var(--navy-mid);font-weight:300!important}
+
+/* Tinted section backgrounds — alternating soft navy-blue
+   and warm gold washes so the page no longer reads flat */
+section.soft{background:linear-gradient(165deg,#edf2fa 0%,#f7f4e8 100%);border-top:1px solid #dbe3ef;border-bottom:1px solid #dbe3ef}
+#expertise{background:linear-gradient(165deg,#fdf6dd 0%,#eef3fa 100%)}
+#skills{background:linear-gradient(165deg,#e9eff9 0%,#fdf6dd 100%)}
+#education{background:linear-gradient(165deg,#f2f6fc 0%,#fdf8ec 100%)}
+
+/* Cards — gentle warm gradient fill, navy-tinted borders,
+   gold on hover; card headings in Light navy */
+.about-card,.skill-box,.edu,.project,.role{background:linear-gradient(180deg,#ffffff 0%,#fbfcfe 100%);border-color:#d3deee}
+.about-card h3,.skill-box h3,.edu h3,.project h3{font-weight:300!important;color:var(--navy)}
+.about-card p strong,.list-clean li strong{color:var(--navy);font-weight:300!important}
+.list-clean li::before{background-color:var(--gold-soft);border-color:var(--gold-light)}
+@media(hover:hover){
+  .about-card:hover,.exp-card:hover,.skill-box:hover,.project:hover{border-color:var(--gold-vivid);box-shadow:0 12px 30px rgba(10,35,66,.09),0 3px 10px rgba(156,124,46,.10)}
+}
+
+/* Expertise — numbered pill badges, Light headings kept */
+#expertise .exp-card{border-color:#d3deee}
+#expertise .exp-card h3{color:var(--navy)}
+.exp-card .num{display:inline-block;align-self:flex-start;background:var(--gold-soft);border:1px solid var(--gold-light);color:var(--gold-dark);font-weight:300!important;padding:5px 11px;border-radius:999px}
+.exp-body{align-items:flex-start}
+.exp-body p,.exp-body .tags{width:100%}
+
+/* Experience — dates and companies carry the colour;
+   key results inside bullets get a soft gold highlight */
+.role-date{color:var(--gold-dark);font-weight:300!important}
+.role h3{font-size:18px;font-weight:300!important;color:var(--navy)}
+.role .company{color:var(--navy-mid)}
+.role .company em{color:var(--gold-dark)}
+.role ul li strong{color:var(--navy);font-weight:300!important;background-image:linear-gradient(180deg,transparent 70%,rgba(240,217,140,.55) 70%);padding:0 1px}
+.role ul li::marker{color:var(--gold-vivid)}
+
+/* Skills & tags — soft navy tint instead of flat grey */
+.tag{background:var(--tint-blue);border-color:#ccdaf0;color:var(--navy-mid)}
+@media(hover:hover){.tag:hover,.chip:hover{background:var(--gold-soft);border-color:var(--gold-vivid);color:var(--gold-dark)}}
+.skill-box h3{padding-bottom:8px;border-bottom:2px solid transparent;border-image:linear-gradient(90deg,#d9bc6a,#ffffff) 1}
+
+/* Projects — metric pills become gold gradient badges so
+   the standout results catch the eye first */
+.project-cat{color:var(--gold-dark);font-weight:300!important}
+.project-metric{background:var(--grad-gold);border:none;color:#0a2342;font-weight:300!important;box-shadow:0 3px 10px rgba(156,124,46,.25)}
+.filter-btn:hover{border-color:var(--gold-vivid);color:var(--navy)}
+.filter-btn.active{background:var(--grad-navy);border-color:var(--navy);box-shadow:0 6px 16px rgba(10,35,66,.18)}
+
+/* Education — year labels in gold, degrees in Light navy */
+.edu .yr{color:var(--gold-dark);font-weight:300!important}
+
+/* Contact — richer navy gradient panel with gold accents */
+.contact{background:linear-gradient(140deg,#0a2342 0%,#173a67 58%,#1d4a75 100%);box-shadow:0 22px 44px rgba(10,35,66,.22);border:1px solid #1f4a7a}
+.contact h2{font-weight:300!important}
+.contact .kicker{background:rgba(255,255,255,.10);border-color:rgba(240,217,140,.45);color:var(--gold-2)}
+.contact .kicker::before{background:var(--gold-2)}
+.contact-actions a{border-color:rgba(240,217,140,.30)}
+.contact-actions a:hover{background:rgba(255,255,255,.15);border-color:rgba(240,217,140,.55)}
+
+/* Small screens — the role pill wraps softly, headings and
+   highlights keep their hierarchy without crowding */
+@media(max-width:640px){
+  .hero-role{border-radius:16px;padding:9px 14px}
+  .section-head h2{font-size:clamp(23px,6.4vw,26px)}
+  .stat-num{font-size:23px}
+}
+
+/* ============================================================
+   FINAL — Light 300 everywhere (user request: no bold/heavy).
+   Colourful navy/gold styling above is kept exactly as-is;
+   only the weight changes. This block is last so it wins
+   over every earlier rule, including the colourful pass and
+   the Expertise section. Nothing renders heavier than 300.
+   ============================================================ */
+html body *, html body *::before, html body *::after,
+h1,h2,h3,h4,h5,h6,strong,b,
+.hero h1,.hero-name,.hero-role,.portrait-name,.stat-num,
+.section-head h2,.contact h2,.kicker,
+#expertise .section-head h2,#expertise .exp-card h3{
+  font-weight:300!important;
+}
 </style>
 </head>
 <body>
@@ -598,11 +744,11 @@ html body *{font-weight:300!important}
         </article>
         <article class="stat-card">
           <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#9c7c2e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-13"/><path d="M4.5 12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"/></svg></span>
-          <span class="stat-text"><span class="stat-num">50K+</span><span class="stat-label">Records Cleaned &amp; Analysed</span></span>
+          <span class="stat-text"><span class="stat-num">500K+</span><span class="stat-label">Records Cleaned &amp; Analysed</span></span>
         </article>
         <article class="stat-card">
           <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#9c7c2e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18"/><path d="M6 20.5v-5"/><path d="M11 20.5v-11"/><path d="M16 20.5v-8"/><path d="M21 20.5V5"/></svg></span>
-          <span class="stat-text"><span class="stat-num">50+</span><span class="stat-label">Dashboards &amp; Visualisations</span></span>
+          <span class="stat-text"><span class="stat-num">200+</span><span class="stat-label">Dashboards &amp; Visualisations</span></span>
         </article>
       </div>
     </div>
