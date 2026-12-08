@@ -723,6 +723,42 @@ section.soft{border-top:none!important;border-bottom:none!important}
   .skill-head{gap:9px}
   .skill-icon{width:32px;height:32px}
 }
+
+/* ============================================================
+   FINAL — Header background: strong navy-to-gold gradient
+   (user request: previous soft wash was too subtle and still
+   read as plain white). The header now carries a deep,
+   clearly visible gradient — rich navy on the left flowing
+   through mid-navy into dark gold on the right — so it is
+   unmistakably not white at first glance on desktop, tablet
+   and mobile. Header text switches to white / pale gold on
+   the dark gradient so the name, location line and every
+   navigation link stay fully readable and professional,
+   and the Contact CTA inverts to a pale-gold pill with navy
+   text so it stands out against the gradient instead of
+   disappearing into the navy end. This block is last so it
+   wins over the earlier near-white header rules.
+   ============================================================ */
+header{
+  background:linear-gradient(102deg,#0a2342 0%,#14335e 30%,#1f4a7a 52%,#7c5f14 82%,#9c7c2e 100%);
+  backdrop-filter:blur(14px) saturate(1.2);
+  -webkit-backdrop-filter:blur(14px) saturate(1.2);
+  box-shadow:0 6px 22px rgba(10,35,66,.22);
+}
+header.scrolled{box-shadow:0 10px 28px rgba(10,35,66,.28)}
+.brand-text strong{color:#ffffff}
+.brand-text span{color:#f0d98c}
+nav.desktop a{color:#eef2f8}
+nav.desktop a:hover{background:rgba(255,255,255,.16);color:#ffffff}
+nav.desktop a.cta{background:#f0d98c;color:#0a2342;box-shadow:0 4px 14px rgba(0,0,0,.18)}
+nav.desktop a.cta:hover{background:#ffffff;color:#0a2342}
+.menu-btn{background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.38);color:#ffffff}
+.menu-btn:hover{background:rgba(255,255,255,.24)}
+.mobile-nav a{color:#eef2f8}
+.mobile-nav a:hover{color:#ffffff}
+@media(max-width:640px){
+  header{background:linear-gradient(100deg,#0a2342 0%,#173a67 42%,#7c5f14 88%,#9c7c2e 100%)}
+}
 </style>
 </head>
 <body>
