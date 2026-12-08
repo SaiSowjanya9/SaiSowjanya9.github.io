@@ -760,6 +760,39 @@ nav.desktop a.cta:hover{background:#14335e;color:#ffffff}
 @media(max-width:640px){
   header{background:linear-gradient(100deg,#dbe6f3 0%,#e8eef7 42%,#f3e9c8 100%)}
 }
+
+/* ============================================================
+   FINAL — Stats strip bottom spacing (user request: the
+   spacing below the four stat cards looked weird). The strip
+   previously had top padding only and zero bottom padding,
+   and its tinted background ended in a hard horizontal line
+   directly under the cards, so the gap before the About
+   section read uneven and abrupt. Now the strip carries
+   equal padding above and below the cards, its background
+   tint peaks gently behind the cards and fades back to
+   white at both edges (no hard seam), and the About
+   section's top padding is trimmed so the total space below
+   the cards matches the total space above them (hero bottom
+   padding + strip top padding). Cards stay equal-height and
+   evenly aligned: 4 across on desktop, 2 × 2 on tablet,
+   stacked on mobile. This block is last so it wins.
+   ============================================================ */
+.stats-strip{padding:26px 0;background:linear-gradient(180deg,#ffffff 0%,#f4f6fb 45%,#ffffff 100%)}
+.stats-grid{align-items:stretch;margin:0}
+.stat-card{height:100%}
+#about{padding-top:30px}
+@media(min-width:641px) and (max-width:1024px){
+  .stats-strip{padding:24px 0}
+  #about{padding-top:28px}
+}
+@media(max-width:640px){
+  .stats-strip{padding:22px 0}
+  #about{padding-top:26px}
+}
+@media print{
+  .stats-strip{padding:16px 0}
+  #about{padding-top:16px}
+}
 </style>
 </head>
 <body>
