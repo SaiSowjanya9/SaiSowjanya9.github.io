@@ -673,6 +673,30 @@ h1,h2,h3,h4,h5,h6,strong,b,
 #expertise .section-head h2,#expertise .exp-card h3{
   font-weight:300!important;
 }
+
+/* ============================================================
+   FINAL — No underlines anywhere (user request). Every
+   underline, rule and single-edge border line that reads as
+   an underline is removed: the gold gradient rule under
+   section headings, the gradient hairline under the header,
+   the gold gradient line under Skills card headings, link
+   underlines, and the divider borders under the header,
+   hero, tinted sections, mobile nav and footer. Full card,
+   chip and button outline borders stay — they frame boxes,
+   they are not underlines. Text, colours, layout, images
+   and spacing are otherwise unchanged.
+   ============================================================ */
+a,a:hover,a:focus,a:active,a:visited{text-decoration:none!important}
+.section-head h2::after{content:none!important;display:none!important}
+header::after{content:none!important;display:none!important}
+header{border-bottom:none!important}
+header.scrolled{border-bottom-color:transparent!important}
+.hero{border-bottom:none!important}
+section.soft{border-top:none!important;border-bottom:none!important}
+.mobile-nav{border-top:none!important}
+.footer-inner{border-top:none!important}
+.skill-box h3{border-bottom:none!important;border-image:none!important}
+.hero-lede strong,.role ul li strong{background-image:none!important}
 </style>
 </head>
 <body>
