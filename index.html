@@ -92,13 +92,6 @@ h1 em{font-style:normal;color:var(--gold);font-weight:300}
 .btn-gold{background:var(--gold-bright);color:#0a2342;border-color:var(--gold-bright)}
 .hero-meta{display:flex;flex-wrap:wrap;gap:10px 18px;margin-top:20px;font-size:13px;color:var(--muted);font-weight:300}
 .hero-meta span{display:inline-flex;gap:6px;align-items:center}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:34px;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
-@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}}
-.stat{padding:18px 16px;border-right:1px solid var(--line)}
-.stat:last-child{border-right:0}
-@media(max-width:700px){.stat{border-bottom:1px solid var(--line)}}
-.stat b{display:block;font-family:var(--font-sans);font-size:22px;font-weight:300;line-height:1;color:var(--ink)}
-.stat span{display:block;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:300;margin-top:6px;line-height:1.4}
 .portrait-wrap{position:relative}
 .portrait-card{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:14px;box-shadow:var(--shadow)}
 .portrait-card img{width:100%;aspect-ratio:4/4.35;object-fit:cover;object-position:center 18%;border-radius:18px;background:#e8edf5}
@@ -218,7 +211,7 @@ header.scrolled{box-shadow:0 8px 28px rgba(10,35,66,.07);border-bottom-color:var
 nav.desktop a{transition:background-color .22s ease,color .22s ease,transform .16s ease}
 nav.desktop a:active,.mobile-nav a:active,.contact-actions a:active{transform:scale(.99)}
 .contact-actions a{transition:background-color .22s ease,border-color .22s ease,transform .16s ease}
-.about-card,.exp-card,.skill-box,.project,.edu,.portrait-card,.stats{transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s ease,border-color .35s ease}
+.about-card,.exp-card,.skill-box,.project,.edu,.portrait-card{transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s ease,border-color .35s ease}
 @media(hover:hover){
   .about-card:hover,.exp-card:hover,.skill-box:hover,.project:hover{transform:translateY(-2px);border-color:var(--line-2);box-shadow:0 10px 28px rgba(10,35,66,.07)}
   .edu:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(10,35,66,.10)}
@@ -296,19 +289,6 @@ nav.desktop{flex-shrink:0}
   .portrait-caption{padding:18px 6px 4px}
 }
 @media(max-width:380px){.hero-actions .btn{flex-basis:100%}}
-
-/* Stats — clean 4-up row, tidy 2×2 grid on small screens */
-.stats{align-items:stretch}
-.stat{min-width:0}
-@media(max-width:700px){
-  .stats{grid-template-columns:1fr 1fr}
-  .stat{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
-  .stat:nth-child(2n){border-right:0}
-  .stat:nth-child(-n+2){border-bottom:1px solid var(--line)}
-  .stat:nth-child(n+3){border-bottom:0}
-  .stat{padding:16px 14px}
-}
-@media(max-width:380px){.stat b{font-size:20px}.stat span{font-size:10.5px}}
 
 /* Section heads — heading and intro share a 2-column grid on
    desktop/tablet and stack left-aligned on mobile */
@@ -458,7 +438,7 @@ nav.desktop{flex-shrink:0}
 h1,h2,h3,h4,h5,h6,
 .section-head h2,.contact h2,
 .about-card h3,.exp-card h3,.role h3,.skill-box h3,.project h3,.edu h3,
-.hero-role,.portrait-name,.brand-text strong,.stat b,
+.hero-role,.portrait-name,.brand-text strong,
 .kicker,.eyebrow,.project-cat,.project-metric,.role-date,.role .company,.edu .yr,.exp-card .num{
   font-weight:300!important;
 }
@@ -503,6 +483,40 @@ html body *{font-weight:300!important}
   .exp-media img{aspect-ratio:16/9}
 }
 @media print{.exp-media img{max-height:150px}}
+
+/* ============================================================
+   Stats strip — the four hero stats, reworked as four
+   separate individual cards in their own band just below
+   the hero (not the old single joined box). Each card has
+   its own subtle gold icon, the number in a slightly
+   stronger weight (500) and the label underneath, with
+   generous spacing between cards. Light navy/gold style;
+   4 across on desktop, 2 × 2 on tablet, stacked on mobile.
+   ============================================================ */
+.stats-strip{padding:44px 0 6px;background:var(--bg)}
+.stats-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px}
+.stat-card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px 22px;display:flex;flex-direction:column;align-items:flex-start;transition:transform .35s cubic-bezier(.22,.61,.36,1),box-shadow .35s ease,border-color .35s ease}
+.stat-icon{width:44px;height:44px;flex-shrink:0;border-radius:50%;background:var(--gold-soft);border:1px solid var(--line);display:inline-flex;align-items:center;justify-content:center;margin-bottom:16px}
+.stat-icon svg{width:21px;height:21px;display:block}
+.stat-text{display:flex;flex-direction:column;min-width:0}
+.stat-num{font-size:27px;font-weight:500!important;line-height:1.1;color:var(--ink);letter-spacing:-.01em}
+.stat-label{margin-top:7px;font-size:11.5px;letter-spacing:.11em;text-transform:uppercase;color:var(--muted);line-height:1.55;font-weight:300}
+@media(hover:hover){
+  .stat-card:hover{transform:translateY(-2px);border-color:var(--line-2);box-shadow:0 10px 28px rgba(10,35,66,.07)}
+}
+.stat-card:active{transform:translateY(0)}
+@media(min-width:641px) and (max-width:1024px){
+  .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+}
+@media(max-width:640px){
+  .stats-strip{padding:34px 0 2px}
+  .stats-grid{grid-template-columns:1fr;gap:14px}
+  .stat-card{flex-direction:row;align-items:center;gap:16px;padding:20px}
+  .stat-icon{margin-bottom:0}
+  .stat-num{font-size:24px}
+  .stat-label{margin-top:4px}
+}
+@media print{.stats-strip{padding:20px 0 0}}
 </style>
 </head>
 <body>
@@ -541,12 +555,6 @@ html body *{font-weight:300!important}
           <div class="hero-meta">
             <span>📍 Frisco, Texas</span><span>✉️ saisowjanya218@gmail.com</span><span>🎓 MS Data Science — UT Arlington ’24</span>
           </div>
-          <div class="stats" aria-label="Highlights">
-            <div class="stat"><b>2+ yrs</b><span>Professional experience</span></div>
-            <div class="stat"><b>15</b><span>REST APIs built &amp; integrated</span></div>
-            <div class="stat"><b>50K+</b><span>Records cleaned &amp; analysed</span></div>
-            <div class="stat"><b>50+</b><span>Dashboards &amp; visualisations</span></div>
-          </div>
         </div>
         <div class="portrait-wrap">
           <div class="portrait-card">
@@ -565,6 +573,30 @@ html body *{font-weight:300!important}
       </div>
     </div>
   </div>
+
+  <!-- STATS — four separate cards in their own strip below the hero -->
+  <section class="stats-strip" aria-label="Career highlights in numbers">
+    <div class="wrap">
+      <div class="stats-grid">
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#9c7c2e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7.5" width="18" height="12" rx="2.5"/><path d="M9 7.5V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v1.5"/><path d="M3 12.5h18"/></svg></span>
+          <span class="stat-text"><span class="stat-num">2+ yrs</span><span class="stat-label">Professional Experience</span></span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#9c7c2e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-5 6 5 6"/><path d="M16 6l5 6-5 6"/><path d="M13.5 4l-3 16"/></svg></span>
+          <span class="stat-text"><span class="stat-num">15</span><span class="stat-label">REST APIs Built &amp; Integrated</span></span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#9c7c2e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5.5" rx="7.5" ry="3"/><path d="M4.5 5.5v13c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3v-13"/><path d="M4.5 12c0 1.66 3.36 3 7.5 3s7.5-1.34 7.5-3"/></svg></span>
+          <span class="stat-text"><span class="stat-num">50K+</span><span class="stat-label">Records Cleaned &amp; Analysed</span></span>
+        </article>
+        <article class="stat-card">
+          <span class="stat-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#9c7c2e" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 20.5h18"/><path d="M6 20.5v-5"/><path d="M11 20.5v-11"/><path d="M16 20.5v-8"/><path d="M21 20.5V5"/></svg></span>
+          <span class="stat-text"><span class="stat-num">50+</span><span class="stat-label">Dashboards &amp; Visualisations</span></span>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <!-- ABOUT -->
   <section id="about">
@@ -749,7 +781,7 @@ filterBtns.forEach(function(btn){btn.addEventListener('click',function(){
   function onScroll(){ if(header){ header.classList.toggle('scrolled', window.scrollY>8); } }
   onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
   // Reveal on scroll: gentle fade + 14px rise
-  var targets=document.querySelectorAll('.section-head,.about-card,.exp-card,.role,.skill-box,.project,.edu,.contact,.filters,.stats,.portrait-card');
+  var targets=document.querySelectorAll('.section-head,.about-card,.exp-card,.role,.skill-box,.project,.edu,.contact,.filters,.portrait-card,.stat-card');
   if(reduceMotion||!('IntersectionObserver' in window)){
     // No motion: leave everything fully visible
   } else {
